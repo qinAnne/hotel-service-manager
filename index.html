@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1f3a34">
+  <title>Hotel Service Manager</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main id="app" class="app-shell">
+    <section id="login-screen" class="login-screen" aria-label="Přihlášení">
+      <div class="login-brand">
+        <div class="brand-mark" aria-hidden="true">H</div>
+        <div>
+          <p class="eyebrow">Hotelový systém</p>
+          <h1>Service Manager</h1>
+        </div>
+      </div>
+
+      <div class="login-card">
+        <div class="login-heading">
+          <p class="eyebrow">Přihlášení</p>
+          <h2>Vítejte zpět</h2>
+          <p>Zadejte demonstrační přihlašovací údaje.</p>
+        </div>
+
+        <form id="login-form" novalidate>
+          <div class="field">
+            <label for="username">Uživatelské jméno</label>
+            <input id="username" name="username" type="text" autocomplete="username" placeholder="např. host204">
+          </div>
+          <div class="field">
+            <label for="password">Heslo</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Zadejte heslo">
+          </div>
+          <p id="login-error" class="form-error" role="alert"></p>
+          <button class="button button-primary button-full" type="submit">Přihlásit se</button>
+        </form>
+
+        <div class="demo-accounts">
+          <p>Demonstrační účty</p>
+          <button type="button" class="demo-account" data-username="host204" data-password="hotel204">
+            <span>Host pokoj 204</span><small>host204 / hotel204</small>
+          </button>
+          <button type="button" class="demo-account" data-username="host305" data-password="hotel305">
+            <span>Host pokoj 305</span><small>host305 / hotel305</small>
+          </button>
+          <button type="button" class="demo-account" data-username="pokojova" data-password="uklid123">
+            <span>Pokojská</span><small>pokojova / uklid123</small>
+          </button>
+          <button type="button" class="demo-account" data-username="wellness" data-password="wellness123">
+            <span>Pracovník wellness</span><small>wellness / wellness123</small>
+          </button>
+          <button type="button" class="demo-account" data-username="udrzba" data-password="udrzba123">
+            <span>Pracovník údržby</span><small>udrzba / udrzba123</small>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="host-screen" class="dashboard hidden" aria-label="Rozhraní hosta">
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <div class="brand-mark" aria-hidden="true">H</div>
+          <span>Service Manager</span>
+        </div>
+        <nav class="side-nav" aria-label="Hlavní navigace">
+          <button class="nav-item active" type="button" data-host-view="overview">
+            <span class="nav-icon" aria-hidden="true">◫</span> Přehled
+          </button>
+          <button class="nav-item" type="button" data-host-view="create">
+            <span class="nav-icon" aria-hidden="true">＋</span> Nový požadavek
+          </button>
+        </nav>
+        <div class="sidebar-footer">
+          <div class="user-meta">
+            <div class="avatar" id="host-avatar">H</div>
+            <div><strong id="host-name"></strong><small id="host-room"></small></div>
+          </div>
+          <button class="logout-button" type="button" data-action="logout">Odhlásit se</button>
+        </div>
+      </aside>
+
+      <div class="main-content">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Můj účet</p>
+            <h1 id="host-title">Přehled požadavků</h1>
+          </div>
+        </header>
+
+        <div id="host-overview" class="content-panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Historie</p>
+              <h2>Moje požadavky</h2>
+            </div>
+            <button class="button button-primary" type="button" data-host-view="create">＋ Nový požadavek</button>
+          </div>
+          <div id="host-request-list" class="request-list"></div>
+        </div>
+
+        <div id="host-create" class="content-panel hidden">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Nová žádost</p>
+              <h2>Co potřebujete vyřešit?</h2>
+            </div>
+          </div>
+
+          <form id="request-form" class="request-form" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="service-type">Typ služby <span>*</span></label>
+                <select id="service-type" name="serviceType">
+                  <option value="">Vyberte typ služby</option>
+                  <option value="Úklid">Úklid</option>
+                  <option value="Wellness">Wellness</option>
+                  <option value="Technická závada">Technická závada</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="service-subtype">Podtyp služby <span>*</span></label>
+                <select id="service-subtype" name="serviceSubtype">
+                  <option value="">Nejprve vyberte typ služby</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="request-description">Popis požadavku <span>*</span></label>
+              <textarea id="request-description" name="description" maxlength="500" rows="5" placeholder="Popište podrobně, co potřebujete…"></textarea>
+              <div class="field-hint"><span id="description-error" class="form-error"></span><small id="character-count">0 / 500</small></div>
+            </div>
+
+            <label class="checkbox-card">
+              <input id="urgent" name="urgent" type="checkbox">
+              <span class="checkbox-custom" aria-hidden="true"></span>
+              <span>
+                <strong>Označit jako naléhavé</strong>
+                <small>Požadavek bude zařazen s vysokou prioritou.</small>
+              </span>
+            </label>
+
+            <p id="request-error" class="form-error" role="alert"></p>
+            <div class="form-actions">
+              <button class="button button-secondary" type="button" data-host-view="overview">Zrušit</button>
+              <button class="button button-primary" type="submit">Odeslat požadavek</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="employee-screen" class="dashboard hidden" aria-label="Rozhraní zaměstnance">
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <div class="brand-mark" aria-hidden="true">H</div>
+          <span>Service Manager</span>
+        </div>
+        <nav class="side-nav" aria-label="Hlavní navigace">
+          <button class="nav-item active" type="button" data-employee-filter="all">
+            <span class="nav-icon" aria-hidden="true">◫</span> Všechny požadavky
+          </button>
+          <button class="nav-item" type="button" data-employee-filter="new">
+            <span class="nav-icon" aria-hidden="true">○</span> Nové
+          </button>
+          <button class="nav-item" type="button" data-employee-filter="inProgress">
+            <span class="nav-icon" aria-hidden="true">◷</span> V řešení
+          </button>
+        </nav>
+        <div class="sidebar-footer">
+          <div class="user-meta">
+            <div class="avatar" id="employee-avatar">Z</div>
+            <div><strong id="employee-name"></strong><small id="employee-department"></small></div>
+          </div>
+          <button class="logout-button" type="button" data-action="logout">Odhlásit se</button>
+        </div>
+      </aside>
+
+      <div class="main-content">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Pracovní přehled</p>
+            <h1 id="employee-title">Požadavky oddělení</h1>
+          </div>
+        </header>
+
+        <div class="content-panel">
+          <div class="employee-summary" id="employee-summary"></div>
+          <div id="employee-request-list" class="request-list employee-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./script.js"></script>
+</body>
+</html>
