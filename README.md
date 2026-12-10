@@ -1,101 +1,56 @@
 # Hotel Service Manager
 
-Jednoduchá demonstrační webová aplikace pro elektronické zadávání a vyřizování požadavků hotelových hostů. Projekt vychází z TO-BE hotelového procesu a automaticky přiřazuje požadavky odpovědným oddělením.
+Hotel Service Manager je jednoduchá demonstrační webová aplikace vytvořená v rámci semestrálního projektu.
 
-## Technologie
+Aplikace vychází z navrženého TO-BE modelu hotelového procesu a slouží k elektronickému zadávání a vyřizování požadavků hotelových hostů. Jejím cílem je zjednodušit komunikaci mezi hosty a zaměstnanci hotelu a omezit manuální předávání požadavků prostřednictvím recepce.
 
-- HTML
-- CSS
-- Čistý JavaScript
-- localStorage a sessionStorage
+## Použité technologie
 
-Nepoužívá žádné externí knihovny ani další instalaci. Přihlašování a oprávnění jsou pouze simulované. Data jsou uložená pouze v jednom prohlížeči a aplikace neobsahuje skutečný backend, databázový server ani REST API.
+- HTML – struktura aplikace.
+- CSS – vizuální zpracování.
+- JavaScript – funkcionalita a rozhodovací logika.
+- localStorage – ukládání požadavků.
+- sessionStorage – uchování přihlášení uživatele.
 
-## Spuštění
+Aplikace nevyžaduje instalaci externích knihoven ani dalších technologií.
 
-1. Otevřete soubor `index.html` přímo v webovém prohlížeči.
-2. Případně soubor nahrávejte na GitHub Pages jako statický projekt.
-3. Použijte níže uvedené fiktivní demonstrační účty.
+## Hlavní funkcionality
 
-Relativní odkazy na `style.css` a `script.js` umožňují provoz na GitHub Pages.
+- Simulované přihlášení hostů a zaměstnanců.
+- Elektronické zadávání požadavků na úklid, wellness a technické opravy.
+- Automatické přiřazování požadavků odpovědným oddělením.
+- Automatické určování priority podle naléhavosti požadavku.
+- Převzetí a vyřizování požadavků zaměstnanci.
+- Aktualizace stavu požadavků a evidence výsledku jejich vyřízení.
+- Zobrazení přehledu požadavků podle uživatelské role.
 
 ## Demonstrační přihlašovací údaje
 
-| Role | Uživatelské jméno | Heslo | Rozsah |
-|---|---|---|---|
-| Host | `host204` | `hotel204` | Pokoj 204 |
-| Druhý host | `host305` | `hotel305` | Pokoj 305 |
-| Pokojská | `pokojova` | `uklid123` | Oddělení Úklid |
-| Pracovník wellness | `wellness` | `wellness123` | Oddělení Wellness |
-| Pracovník údržby | `udrzba` | `udrzba123` | Oddělení Údržba |
+| Role | Uživatelské jméno | Heslo |
+|---|---|---|
+| Host – pokoj 204 | `host204` | `hotel204` |
+| Host – pokoj 305 | `host305` | `hotel305` |
+| Pokojská | `pokojova` | `uklid123` |
+| Pracovník wellness | `wellness` | `wellness123` |
+| Pracovník údržby | `udrzba` | `udrzba123` |
 
-## Funkcionality
+Uvedené účty a přihlašovací údaje jsou fiktivní a slouží výhradně k demonstraci aplikace.
 
-- Simulované přihlášení hosta i zaměstnance.
-- Host může vytvářet požadavky, zvolit typ a podtyp služby, napsat popis a označit naléhavost.
-- Host vidí pouze vlastní požadavky a jejich aktuální stav.
-- Po vytvoření se požadavek automaticky přiřadí podle typu služby:
-  - Úklid → Úklid.
-  - Wellness → Wellness.
-  - Technická závada → Údržba.
-- Naléhavé požadavky mají vysokou prioritu, ostatní běžnou.
-- Zaměstnanec vidí požadavky pouze svého oddělení.
-- Zaměstnanec může převzít nový požadavek a následně ho označit jako vyřízený.
-- Wellness může zaznamenat dostupnost a vyřídit požadavek, nebo zaznamenat nedostupnost s povinným důvodem.
-- Stav a výsledek se po obnovení aplikace načtou z localStorage.
+## Spuštění aplikace
 
-## Testovací scénáře
+1. Stáhněte projekt z GitHub repozitáře pomocí možnosti **Code → Download ZIP**.
+2. Rozbalte staženou složku.
+3. Otevřete soubor `index.html` ve webovém prohlížeči.
+4. Přihlaste se pomocí jednoho z demonstračních účtů.
 
-### 1. Úklid: vytvoření a vyřízení
+Aplikaci lze také spustit online prostřednictvím GitHub Pages, pokud je tato možnost aktivována.
 
-1. Přihlaste se jako `host204`.
-2. Zvolte „Nový požadavek“, typ `Úklid` a podtyp `Požadavek na úklid pokoje`.
-3. Zadejte popis, například „Prosím o úklid pokoje“.
-4. Odeslete požadavek.
-5. Odhlaste se a přihlaste jako `pokojova`.
-6. Převzěte požadavek a poté ho označte jako vyřízený.
-7. Přihlaste se zpět jako `host204` a ověřte stav `Vyřízený` a výsledek.
+## Omezení prototypu
 
-### 2. Nedostupnost wellness
+Aplikace představuje demonstrační prototyp, nikoliv plnohodnotný hotelový informační systém.
 
-1. Přihlaste se jako host.
-2. Vytvořte požadavek typu `Wellness`, například podtyp `Masáž`.
-3. Přihlaste se jako `wellness`.
-4. Převzěte požadavek.
-5. Nevyplněný důvod nedostupnosti nesmí být uložen.
-6. Zadejte důvod a požadavek označte jako `Nedostupný`.
-7. Ověřte jeho výsledek po přihlášení hosta.
-
-### 3. Neúplný formulář
-
-1. Přihlaste se jako host.
-2. Otevřete formulář nového požadavku.
-3. Odešlete formulář bez typu nebo popisu.
-4. Ověřte, že se zobrazí validační hlášení a nový požadavek se nevytvoří.
-
-### 4. Automatické přiřazení oddělení a priority
-
-1. Vytvořte běžný požadavek typu `Úklid`, `Wellness` a `Technická závada`.
-2. Ověřte oddělení `Úklid`, `Wellness` a `Údržba`.
-3. U jednoho požadavku zaškrtněte naléhavost.
-4. Ověřte, že má prioritu `Vysoká`; ostatní by měly mít `Běžná`.
-
-### 5. Zobrazení podle role
-
-1. Přihlaste se jako host pokoje 204 a ověřte, že vidí jen své požadavky.
-2. Přihlaste se jako pokojská a ověřte, že vidí jen požadavky oddělení Úklid.
-3. Stejným způsobem ověřte oddělení Wellness a Údržba.
-
-### 6. Zachování dat po obnovení
-
-1. Vytvořte nebo upravte požadavek.
-2. Obnovte stránku v aktuálním prohlížeči.
-3. Přihlaste se stejným účtem a ověřte zachování požadavků a stavů.
-
-## Známá omezení prototypu
-
-- Účty, hesla a oprávnění jsou pouze demonstrační.
-- Data se ukládají do localStorage jednoho prohlížeče.
-- Session přihlášení je uložena pouze v sessionStorage dané záložky.
-- Nenahrazuje skutečné přihlášení, bezpečnostní ověřování ani backend.
-- Systém neodesílá e-maily, SMS ani skutečné push notifikace.
+- Přihlašování a uživatelská oprávnění jsou pouze simulované.
+- Data jsou ukládána lokálně v prohlížeči a nejsou sdílena mezi různými zařízeními.
+- Aplikace neobsahuje skutečný backend, databázový server ani REST API.
+- Požadavky jsou přiřazovány jednotlivým oddělením, nikoliv automaticky konkrétním zaměstnancům.
+- Informování hosta probíhá prostřednictvím přehledu požadavků, nikoliv e-mailem nebo SMS.
